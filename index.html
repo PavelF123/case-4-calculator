@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Интерактивный калькулятор — Кейс-задача № 4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calculator">
+    <h1>Калькулятор</h1>
+
+    <div class="inputs-group">
+      <input type="text" id="input-a" class="num-input" placeholder="Введите первое число">
+      <input type="text" id="input-b" class="num-input" placeholder="Введите второе число">
+    </div>
+
+    <div class="buttons-grid">
+      <button type="button" id="btn-sum" class="op-btn">сумма</button>
+      <button type="button" id="btn-diff" class="op-btn">разность</button>
+      <button type="button" id="btn-prod" class="op-btn">произведение</button>
+      <button type="button" id="btn-div" class="op-btn">деление</button>
+    </div>
+
+    <div class="result-wrapper">
+      <span class="result-label">Результат:</span>
+      <div id="result" class="result-box" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
