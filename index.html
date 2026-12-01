@@ -3,30 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Интерактивный калькулятор — Кейс-задача № 4</title>
+  <title>Калькулятор</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="calculator">
+  <div class="calc-box">
     <h1>Калькулятор</h1>
-
-    <div class="inputs-group">
-      <input type="text" id="input-a" class="num-input" placeholder="Введите первое число">
-      <input type="text" id="input-b" class="num-input" placeholder="Введите второе число">
+    <div class="inputs">
+      <input type="text" id="num1" placeholder="Первое число">
+      <input type="text" id="num2" placeholder="Второе число">
     </div>
-
-    <div class="buttons-grid">
-      <button type="button" id="btn-sum" class="op-btn">сумма</button>
-      <button type="button" id="btn-diff" class="op-btn">разность</button>
-      <button type="button" id="btn-prod" class="op-btn">произведение</button>
-      <button type="button" id="btn-div" class="op-btn">деление</button>
+    <div class="ops">
+      <button type="button" id="btn-sum">сумма</button>
+      <button type="button" id="btn-sub">разность</button>
+      <button type="button" id="btn-mul">произведение</button>
+      <button type="button" id="btn-div">деление</button>
     </div>
-
-    <div class="result-wrapper">
-      <span class="result-label">Результат:</span>
-      <div id="result" class="result-box" aria-live="polite"></div>
+    <div class="res-block">
+      <span>Результат:</span>
+      <div id="result" class="result-window"></div>
     </div>
-  </main>
+  </div>
 
   <script src="script.js"></script>
 </body>
