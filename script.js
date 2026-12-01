@@ -1,14 +1,8 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const inputA = document.getElementById("input-a");
-  const inputB = document.getElementById("input-b");
-  const resultBox = document.getElementById("result");
+document.addEventListener("DOMContentLoaded", function () {
+  const input1 = document.getElementById("num1");
+  const input2 = document.getElementById("num2");
+  const resultWindow = document.getElementById("result");
 
-  const btnSum = document.getElementById("btn-sum");
-  const btnDiff = document.getElementById("btn-diff");
-  const btnProd = document.getElementById("btn-prod");
-  const btnDiv = document.getElementById("btn-div");
-
-  // 4 функции математических операций
   function sum(a, b) {
     return a + b;
   }
@@ -28,51 +22,43 @@ document.addEventListener("DOMContentLoaded", () => {
     return a / b;
   }
 
-  function parseOperands() {
-    const rawA = inputA.value.trim().replace(",", ".");
-    const rawB = inputB.value.trim().replace(",", ".");
-    const numericPattern = /^[+-]?(\d+(\.\d+)?|\.\d+)$/;
+  function calculate(operation, isDivision) {
+    const val1 = input1.value.trim().replace(",", ".");
+    const val2 = input2.value.trim().replace(",", ".");
 
-    if (!numericPattern.test(rawA) || !numericPattern.test(rawB)) {
-      return null;
-    }
-
-    const a = Number(rawA);
-    const b = Number(rawB);
-
-    if (!Number.isFinite(a) || !Number.isFinite(b)) {
-      return null;
-    }
-
-    return { a, b };
-  }
-
-  function showResult(value, isError = false) {
-    resultBox.textContent = value;
-    resultBox.classList.toggle("error", isError);
-  }
-
-  function handleOperation(operationFn, isDivision = false) {
-    const operands = parseOperands();
-
-    if (!operands) {
-      showResult("Ошибка: в инпуты необходимо ввести только цифры (числа).", true);
+    if (val1 === "" || val2 === "" || isNaN(Number(val1)) || isNaN(Number(val2))) {
+      resultWindow.textContent = "Ошибка: введите в оба поля только числа.";
+      resultWindow.classList.add("error");
       return;
     }
 
-    const res = operationFn(operands.a, operands.b);
+    const a = Number(val1);
+    const b = Number(val2);
+    const res = operation(a, b);
 
     if (isDivision && res === null) {
-      showResult("Ошибка: деление на ноль невозможно.", true);
+      resultWindow.textContent = "Ошибка: деление на ноль невозможно.";
+      resultWindow.classList.add("error");
       return;
     }
 
-    const formatted = Number.isInteger(res) ? res : Number(res.toFixed(6));
-    showResult(formatted, false);
+    resultWindow.classList.remove("error");
+    resultWindow.textContent = Number.isInteger(res) ? res : Number(res.toFixed(6));
   }
 
-  btnSum.addEventListener("click", () => handleOperation(sum));
-  btnDiff.addEventListener("click", () => handleOperation(subtract));
-  btnProd.addEventListener("click", () => handleOperation(multiply));
-  btnDiv.addEventListener("click", () => handleOperation(divide, true));
+  document.getElementById("btn-sum").addEventListener("click", function () {
+    calculate(sum, false);
+  });
+
+  document.getElementById("btn-sub").addEventListener("click", function () {
+    calculate(subtract, false);
+  });
+
+  document.getElementById("btn-mul").addEventListener("click", function () {
+    calculate(multiply, false);
+  });
+
+  document.getElementById("btn-div").addEventListener("click", function () {
+    calculate(divide, true);
+  });
 });
